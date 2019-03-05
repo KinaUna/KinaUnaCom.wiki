@@ -1,7 +1,7 @@
 ## Requirements:
-Visual Studio 2017
-.Net Core 2.2 SDK
-Azure account
+* Visual Studio 2017
+* .Net Core 2.2 SDK
+* Azure account
 
 ## Clone or download
 
@@ -20,6 +20,10 @@ Azure account
 ## Update Constants.cs in each project
 
 ## Update User Secrets in each project
+In each project you will find a file named user_secrets_template.json
+For each project right click the project name, select "Manage User Secrets".
+Copy the content of user_secrets_template.json for that project to the secrets file.
+Update the values.
 
 ## Set up Azure KeyVault
 KeyVault - Secrets:
@@ -36,3 +40,5 @@ KeyVault - Secrets:
 * VapidPublicKey: Key for push notifications
 * WebDefaultConnection
 * X509ThumbPrint: Certificate thumbprint
+
+## Initialize and update database(s).

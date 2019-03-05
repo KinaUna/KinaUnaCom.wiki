@@ -25,6 +25,7 @@ Go to the Azure portal and create a new app service.
 Go to the Azure portal and create a new app service.
 
 ## Create X509 certificate
+See: https://benjii.me/2017/06/creating-self-signed-certificate-identity-server-azure/
 
 ## Update Constants.cs in each project
 

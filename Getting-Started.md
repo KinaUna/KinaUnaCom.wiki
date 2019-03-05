@@ -4,16 +4,25 @@
 * Azure account
 
 ## Clone or download
+Clone or download the repository.
 
 ## Create Database
+Go to the Azure Portal and create a new database.
+
+## Create Blob Storage
+Go to the Azure portal and create a new blob.
 
 ## Create Auth App Service
+Go to the Azure portal and create a new app service.
 
 ## Create Media App Service
+Go to the Azure portal and create a new app service.
 
 ## Create Progeny App Service
+Go to the Azure portal and create a new app service.
 
 ## Create Web App Service
+Go to the Azure portal and create a new app service.
 
 ## Create X509 certificate
 
@@ -41,4 +50,6 @@ KeyVault - Secrets:
 * WebDefaultConnection
 * X509ThumbPrint: Certificate thumbprint
 
-## Initialize and update database(s).
+## Update pwabuilder-sw.js in Web project
+
+## Update database(s).

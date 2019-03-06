@@ -1,56 +1,207 @@
 ## Requirements:
-* Visual Studio 2017
-* .Net Core 2.2 SDK
-* Azure account
+* [Visual Studio 2017](https://www.visualstudio.com/downloads/)
+* [.Net Core SDK 2.2](https://www.microsoft.com/net/download/dotnet-core/2.2)
+* [Azure Account](http://azure.microsoft.com)
 
 ## Clone or download
 Clone or download the repository.
 
-## Create Database
-Go to the Azure Portal and create a new database.
+## Create Databases
+3 Databases are needed: Auth, Media and Progeny.
+
+Auth is for keeping user accounts as well as authorization and authentication data.
+Media is for image and video data.
+Progeny is for the rest.
+
+These instructions are for Azure SQL databases, if you know what you are doing you can use another SQL database host.
+
+Go to the Azure Portal: [portal.azure.com](https://portal.azure.com)
+For each database:
+* Click "Create a resource".
+* Go to Databases, then select SQL Database.
+* Select a subscription and resource group (or create a new one).
+* Enter a database name (i.e. "kinaunademoprogeny", "kinaunademoauth", "kinaunademomedia" and select or create a new server.
+* If you select create new: Enter a server name, admin login and password. Select a location and enable "Allow Azure services to access server".
+* Configure the database compute and storage options. 
+* Click "Next: Additional settings".
+* Click "Next: Tags". Enter any tags you want to associate with the database.
+* Click "Next: Review + Create".
+* Click "Create" to complete the database creation.
+
+When the databases are created you need to set the firewall, to allow access from your development computer.
+In the Azure portal go to SQL databases, then click on one of the databases created above.
+Select "Set server firewall".
+Enter a rule name. In Start IP and End IP enter you IP address (just google "what is my ip" if you don't know).
+Click Save.
 
 ## Create Blob Storage
-Go to the Azure portal and create a new blob.
+Go to the Azure Portal: [portal.azure.com](https://portal.azure.com)
+Click "Create a resource".
+Select "Storage" and click on "Storage account".
+Select a subscription and resource group (or create a new one).
+Enter a name, i.e. "kinaunademostorage".
+Select a location and performance.
+For Account kind, select "Storage V2"and for Replication select "Locally-redundant-storage".
+Click "Next: Advanced".
+Click "Next: Tags".
+Click "Next: Review + Create".
+Click "Create".
 
-## Create Auth App Service
-Go to the Azure portal and create a new app service.
-
-## Create Media App Service
-Go to the Azure portal and create a new app service.
-
-## Create Progeny App Service
-Go to the Azure portal and create a new app service.
+When the resource is created go to it.
+Under "Blob service" click "Blobs".
+Click "+ Container", enter "contacts" as the name and select Private as the access level.
+Click "Ok".
+Do the same for "friends", "pictures", "profiles", and "progeny".
 
 ## Create Web App Service
-Go to the Azure portal and create a new app service.
+Go to the Azure Portal: [portal.azure.com](https://portal.azure.com)
+Click "Create a resource".
+Select "Web" and click on "WebApp".
+Select a subscription and resource group (or create a new one).
+Enter a name, i.e. "kinaunademoweb".
+Select a subscription and Resource group.
+Select Windows for OS (Most of the code works on Linux, but the image processing is using Windows specific code).
+Select Code for publish.
+Select an App Service Plan and Application Application Insights.
+Click "Create".
 
-## Create X509 certificate
-See: https://benjii.me/2017/06/creating-self-signed-certificate-identity-server-azure/
+Go to the new resource when it has been created.
+Click on "Application Settings".
+For Web sockets, select On.
+For HTTP Version, select 2.0.
+In Application Settings add the following settings names and values:
+- AuthenticationServer: https://kinaunademoauth.azurewebsites.net
+- AuthenticationServerClientId: kinaunawebdemoclient
+- MediaApiServer: https://kinaunademomedia.azurewebsites.net
+- ProgenyApiServer: https://kinaunademoprogeny.azurewebsites.net
+Click "Save".
+
+Go to SSL Settings, set HTTPS Only to On.
+Go to CORS, add "https://kinaunademoweb.azurewebsites.net
+
+## Create Auth App Service
+In the following replace kinaunademoweb.azurewebsites.net with your applications Web App Service url.
+Go to the Azure Portal: [portal.azure.com](https://portal.azure.com)
+Click "Create a resource".
+Select "Web" and click on "WebApp".
+Select a subscription and resource group (or create a new one).
+Enter a name, i.e. "kinaunademoauth".
+Select a subscription and Resource group.
+Select Windows for OS (Most of the code works on Linux, but the image processing is using Windows specific code).
+Select Code for publish.
+Select an App Service Plan and Application Application Insights.
+Click "Create".
+
+Go to the new resource when it has been created.
+Click on "Application Settings".
+For HTTP Version, select 2.0.
+In Application Settings add the following settings names and values:
+- IsClusterEnv: False
+- WebServer: https://kinaunademoweb.azurewebsites.net
+- WebServerAzure: https://kinaunademoweb.azurewebsites.net
+- WEBSITE_LOAD_CERTIFICATES: *
+Click "Save".
+
+Go to SSL Settings, set HTTPS Only to On.
+Go to CORS, add "https://kinaunademoweb.azurewebsites.net
+
+## Create Media App Service
+Go to the Azure Portal: [portal.azure.com](https://portal.azure.com)
+Click "Create a resource".
+Select "Web" and click on "WebApp".
+Select a subscription and resource group (or create a new one).
+Enter a name, i.e. "kinaunademomedia".
+Select a subscription and Resource group.
+Select Windows for OS (Most of the code works on Linux, but the image processing is using Windows specific code).
+Select Code for publish.
+Select an App Service Plan and Application Application Insights.
+Click "Create".
+
+Go to the new resource when it has been created.
+Click on "Application Settings".
+For HTTP Version, select 2.0.
+In Application Settings add the following settings names and values:
+- AuthenticationServer: https://kinaunademoauth.azurewebsites.net
+- AuthenticationServerClientId: kinaunamediademoclient
+
+Click "Save".
+
+Go to SSL Settings, set HTTPS Only to On.
+
+
+## Create Progeny App Service
+Go to the Azure Portal: [portal.azure.com](https://portal.azure.com)
+Click "Create a resource".
+Select "Web" and click on "WebApp".
+Select a subscription and resource group (or create a new one).
+Enter a name, i.e. "kinaunademoprogeny".
+Select a subscription and Resource group.
+Select Windows for OS (Most of the code works on Linux, but the image processing is using Windows specific code).
+Select Code for publish.
+Select an App Service Plan and Application Application Insights.
+Click "Create".
+
+Go to the new resource when it has been created.
+Click on "Application Settings".
+For HTTP Version, select 2.0.
+In Application Settings add the following settings names and values:
+- AuthenticationServer: https://kinaunademoauth.azurewebsites.net
+- AuthenticationServerClientId: kinaunaprogenydemoclient
+
+Click "Save".
+
+Go to SSL Settings, set HTTPS Only to On.
+
+## Set up Azure KeyVault
+Go to the Azure Portal: [portal.azure.com](https://portal.azure.com)
+Click "Create a resource".
+Search for "Key Vault".
+Click "Create".
+Enter a name, select a subscription, resource group and location.
+Click "Create".
+
+Go to the newly created resource when it is ready.
+In Firewalls and virtual networks select "Selected networks".
+Under Firewall add your IP address (the same as in database firewall).
+For "Allow trusted Microsoft services to bypass this firewall?" select Yes.
+
+Go to Secrets, add these secrets:
+* AuthDefaultConnection: Database connection string for Auth database. In Azure portal go to your auth database, click on "Connection strings", copy the text in ADO.NET. Update the username and password.
+* AuthenticationServerClientSecret: Identity Server secret
+* BlobStorageKey: key for Azure storage. In Azure portal go to your storage account. Go to Access-keys. Copy the Key value in key1. 
+* DataProtectionConnection: Database connection string for DataProtection data, you can use the Auth database for this. In Azure portal go to your auth database, click on "Connection strings", copy the text in ADO.NET. Update the username and password.
+* MediaDefaultConnection: Database connection string for Media database. In Azure portal go to your media database, click on "Connection strings", copy the text in ADO.NET. Update the username and password.
+* ProgenyDefaultConnection: Database connection string for Progeny database. In Azure portal go to your progeny database, click on "Connection strings", copy the text in ADO.NET. Update the username and password.
+* SecretString: Identity Server secret
+* SupportMailPassword: Password for your support email account.
+* VapidPrivateKey: Key for push notifications, to be generated later.
+* VapidPublicKey: Key for push notifications, to be generated later.
+* WebDefaultConnection: Database connection string for Progeny database. In Azure portal go to your progeny database, click on "Connection strings", copy the text in ADO.NET. Update the username and password.
+* X509ThumbPrint: Certificate thumbprint for X509 certificate, to be created in the next step.
+
+## Create X509 certificate 
+To use this with Azure Web App a basic App Service Plan is a minimum requirement.
+
+For certificate creation See: https://benjii.me/2017/06/creating-self-signed-certificate-identity-server-azure/
+
+
+Upload the file to the Auth app.
+Go to the auth app in Azure portal, then go to SSL Settings.
+Select the Private Certificates tab, then click on "Upload Certificate".
+When the file is uploaded you can copy the thumbprint value to the X509ThumbPrint key in Azure Key Vault.
 
 ## Update Constants.cs in each project
 
 ## Update User Secrets in each project
 In each project you will find a file named user_secrets_template.json
 For each project right click the project name, select "Manage User Secrets".
-Copy the content of user_secrets_template.json for that project to the secrets file.
-Update the values.
 
-## Set up Azure KeyVault
-KeyVault - Secrets:
-* AuthDefaultConnection: Database connection string
-* AuthenticationServerClientSecret: Identity Server secret
-* BlobStorageKey: key for Azure storage
-* DataProtectionConnection: Database connection string
-* kuadmin
-* MediaDefaultConnection: Database connection string
-* ProgenyDefaultConnection: Database connection string
-* SecretString: Identity Server secret
-* SupportMailPassword: Password for mail server
-* VapidPrivateKey: Key for push notifications
-* VapidPublicKey: Key for push notifications
-* WebDefaultConnection
-* X509ThumbPrint: Certificate thumbprint
+Copy the content of user_secrets_template.json for that project to the secrets file.
+Update the values with the same values used for Azure Key Vault secrets.
+
 
 ## Update pwabuilder-sw.js in Web project
+Change the urls for icon and badge.
+Change the name in body.
 
 ## Update database(s).

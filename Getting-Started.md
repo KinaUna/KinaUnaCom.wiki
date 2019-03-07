@@ -106,6 +106,8 @@ In Application Settings add the following settings names and values:
 - ProgenyApiServer: https://kinaunademoprogeny.azurewebsites.net
 Click "Save".
 
+Go to Identity, under "System assigned" select On and click Save.
+
 Go to SSL Settings, set HTTPS Only to On.
 
 Go to CORS, add "https://kinaunademoweb.azurewebsites.net"
@@ -147,6 +149,8 @@ In Application Settings add the following settings names and values:
 
 Click "Save".
 
+Go to Identity, under "System assigned" select On and click Save.
+
 Go to SSL Settings, set HTTPS Only to On.
 
 Go to CORS, add "https://kinaunademoweb.azurewebsites.net"
@@ -184,6 +188,8 @@ In Application Settings add the following settings names and values:
 
 Click "Save".
 
+Go to Identity, under "System assigned" select On and click Save.
+
 Go to SSL Settings, set HTTPS Only to On.
 
 
@@ -219,6 +225,8 @@ In Application Settings add the following settings names and values:
 - AuthenticationServerClientId: kinaunaprogenydemoclient
 
 Click "Save".
+
+Go to Identity, under "System assigned" select On and click Save.
 
 Go to SSL Settings, set HTTPS Only to On.
 
@@ -289,5 +297,26 @@ Change the urls for icon and badge.
 Change the name in body.
 
 ## Update database(s).
+
+## Set Solution startup projects
+Right click on the solution name, select "Set startup projects.."
+
+Select "Multiple startup projects", then for KinaUna.IDP, KinaUnaMediaApi, KinaUnaProgenyApi and KinaUnaWeb select "Start".
+
+Click OK.
+## Update Publish profile
+Update the Key Vault address in launchSettings.json for each project.
+- Replace https://kinaunademo.vault.azure.net with your key vault address.
+
+Right click on the KinaUna.IDP project, select "Publish..."
+
+Click on "New Profile..."
+
+Select App Service, and choose "Select Existing".
+Click on the arrow to the left of the "Cancel" button and select "Create profile".
+
+Select your subscription, then select the Auth app service and click OK.
+
+Click on "Add Key Vault", then click Yes to continue.
 
 ## Generate Vapid Keys

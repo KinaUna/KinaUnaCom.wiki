@@ -280,6 +280,8 @@ Select the Private Certificates tab, then click on "Upload Certificate".
 When the file is uploaded you can copy the thumbprint value to the X509ThumbPrint key in Azure Key Vault.
 
 ## Update Constants.cs in each project
+For the Here.com Id and code, go to [Here.com](https://www.here.com), create an account if you don't have one, then go to [Projects](https://developer.here.com/projects) to add a new project. You will need the JavaScript / Rest Id and code.
+
 
 ## Update User Secrets in each project
 In each project you will find a file named user_secrets_template.json
@@ -291,12 +293,43 @@ Copy the content of user_secrets_template.json for that project to the secrets f
 Update the values with the same values used for Azure Key Vault secrets.
 
 
-## Update pwabuilder-sw.js in Web project
-Change the urls for icon and badge.
+## Update links in JavaScripts
+Find pwabuilder-sw.js in Web project's wwwroot folder. Change the urls for icon and badge. Change the name in body.
 
-Change the name in body.
+For both Web and IDP projects, in the wwwroot\js folder update gdpr.js, gdpr_da.js, gdpr_de.js, site.js, by replacing any reference to kinaunademoXXX.azurewebsites.net with your urls.
 
+ 
 ## Update database(s).
+Go to Package Manager Console in Visual Studio and enter these commands:
+
+`add-migration InitialApplicationDbMigration -Project KinaUna.IDP -Context ApplicationDbContext`
+
+`update-database -Project KinaUna.IDP -Context ApplicationDbContext`
+
+`add-migration InitialProgenyDbMigration -Project KinaUna.IDP -Context ProgenyDbContext`
+
+`update-database -Project KinaUna.IDP -Context ProgenyDbContext`
+
+`add-migration InitialIdentityServerPersistedGrantDbMigration -Project KinaUna.IDP -Context PersistedGrantDbContext`
+
+`update-database -Project KinaUna.IDP -Context PersistedGrantDbContext`
+
+`add-migration InitialIdentityServerConfigurationDbMigration -Project KinaUna.IDP -Context ConfigurationDbContext`
+
+`update-database -Project KinaUna.IDP -Context ConfigurationDbContext`
+
+`add-migration InitialMediaDbMigration -Project KinaUna.IDP -Context MediaDbContext`
+
+`update-database -Project KinaUna.IDP -Context MediaDbContext`
+
+`add-migration InitialWebDbMigration -Project KinaUna.IDP -Context WebDbContext`
+
+Comment out all the code in the Up() method, except the migrationBuilder.CreateTable() methods containing "PushDevices" and "WebNotificationsDb"
+
+In the Package Manager Console enter this command:
+
+`update-database -Project KinaUna.IDP -Context WebDbContext`
+
 
 ## Set Solution startup projects
 Right click on the solution name, select "Set startup projects.."
@@ -304,8 +337,9 @@ Right click on the solution name, select "Set startup projects.."
 Select "Multiple startup projects", then for KinaUna.IDP, KinaUnaMediaApi, KinaUnaProgenyApi and KinaUnaWeb select "Start".
 
 Click OK.
+
 ## Update Publish profile
-Update the Key Vault address in launchSettings.json for each project.
+Update the Key Vault address in launchSettings.json for each project except KinaUna.Data.
 - Replace https://kinaunademo.vault.azure.net with your key vault address.
 
 Right click on the KinaUna.IDP project, select "Publish..."
@@ -318,5 +352,36 @@ Click on the arrow to the left of the "Cancel" button and select "Create profile
 Select your subscription, then select the Auth app service and click OK.
 
 Click on "Add Key Vault", then click Yes to continue.
+
+## Start the application (debug)
+To set up the Identity Server database tables the application needs to run once.
+
+## Publish the projects
+Right click on the KinaUna.IDP project, then select Publish.
+
+Click Publish.
+
+Right click on the KinaUnaMediaApi project, then select Publish.
+
+Click Publish.
+
+Right click on the KinaUnaProgenyApi project, then select Publish.
+
+Click Publish.
+
+Right click on the KinaUnaWeb project, then select Publish.
+
+Click Publish.
+
+
+If you get a HTTP "Error 502.5 - ANCM Out-Of-Process Startup Failure" error
+Todo: Troubleshoot with Kudo console. Check Vault firewall and access policies.
+
+## Create account for admin
+Create an account using the email address you set for AdminEmail in Constants.cs.
+
+Go to the website for the Web app. 
+
+Click on "Login or Register", then click on "Register as a new user". Fill in the form and click the "Register" button.
 
 ## Generate Vapid Keys

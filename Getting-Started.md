@@ -292,6 +292,7 @@ Copy the content of user_secrets_template.json for that project to the secrets f
 
 Update the values with the same values used for Azure Key Vault secrets.
 
+## Update appsettings.json for each project.
 
 ## Update links in JavaScripts
 Find pwabuilder-sw.js in Web project's wwwroot folder. Change the urls for icon and badge. Change the name in body.

@@ -101,7 +101,7 @@ For HTTP Version, select 2.0.
 
 In Application Settings add the following settings names and values:
 - AuthenticationServer: https://kinaunademoauth.azurewebsites.net
-- AuthenticationServerClientId: kinaunawebdemoclient
+- AuthenticationServerClientId: kinaunawebclient
 - MediaApiServer: https://kinaunademomedia.azurewebsites.net
 - ProgenyApiServer: https://kinaunademoprogeny.azurewebsites.net
 Click "Save".
@@ -222,7 +222,7 @@ For HTTP Version, select 2.0.
 
 In Application Settings add the following settings names and values:
 - AuthenticationServer: https://kinaunademoauth.azurewebsites.net
-- AuthenticationServerClientId: kinaunaprogenydemoclient
+- AuthenticationServerClientId: kinaunaprogenyclient
 
 Click "Save".
 

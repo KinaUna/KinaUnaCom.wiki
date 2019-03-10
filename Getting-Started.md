@@ -2,6 +2,7 @@
 * [Visual Studio 2017](https://www.visualstudio.com/downloads/)
 * [.Net Core SDK 2.2](https://www.microsoft.com/net/download/dotnet-core/2.2)
 * [Azure Account](http://azure.microsoft.com)
+* SMTP mail account for emails.
 
 ## Clone or download
 Clone or download the repository.

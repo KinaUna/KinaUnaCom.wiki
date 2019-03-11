@@ -27,7 +27,7 @@ For each database:
 * Click "Create a resource".
 * Go to Databases, then select SQL Database.
 * Select a subscription and resource group (or create a new one).
-* Enter a database name (i.e. "kinaunademoprogeny", "kinaunademoauth", "kinaunademomedia" and select or create a new server.
+* Enter a database name (i.e. "[SiteName]progeny", "[SiteName]auth", "[SiteName]media" and select or create a new server.
 * If you select create new: Enter a server name, admin login and password. Select a location and enable "Allow Azure services to access server".
 * Configure the database compute and storage options. 
 * Click "Next: Additional settings".
@@ -52,7 +52,7 @@ Select "Storage" and click on "Storage account".
 
 Select a subscription and resource group (or create a new one).
 
-Enter a name, i.e. "kinaunademostorage".
+Enter a name, i.e. "[SiteName]storage".
 
 Select a location and performance.
 
@@ -85,11 +85,11 @@ Select "Web" and click on "WebApp".
 
 Select a subscription and resource group (or create a new one).
 
-Enter a name, i.e. "kinaunademoweb".
+Enter a name, i.e. "[SiteName]web".
 
 Select a subscription and Resource group.
 
-Select Windows for OS (Most of the code works on Linux, but the image processing is using Windows specific code).
+Select Windows for OS (Most of the code works on Linux, but the timezone data are using Windows specific code).
 
 Select Code for publish.
 
@@ -106,20 +106,19 @@ For Web sockets, select On.
 For HTTP Version, select 2.0.
 
 In Application Settings add the following settings names and values:
-- AuthenticationServer: https://kinaunademoauth.azurewebsites.net
+- AuthenticationServer: https://[SiteName]auth.azurewebsites.net
 - AuthenticationServerClientId: kinaunawebclient
-- MediaApiServer: https://kinaunademomedia.azurewebsites.net
-- ProgenyApiServer: https://kinaunademoprogeny.azurewebsites.net
+- MediaApiServer: https://[SiteName]media.azurewebsites.net
+- ProgenyApiServer: https://[SiteName]progeny.azurewebsites.net
 Click "Save".
 
 Go to Identity, under "System assigned" select On and click Save.
 
 Go to SSL Settings, set HTTPS Only to On.
 
-Go to CORS, add "https://kinaunademoweb.azurewebsites.net"
+Go to CORS, add "https://[SiteName]web.azurewebsites.net"
 
 ## Create Auth App Service
-In the following replace kinaunademoweb.azurewebsites.net with your applications Web App Service url.
 
 Go to the Azure Portal: [portal.azure.com](https://portal.azure.com)
 
@@ -129,11 +128,11 @@ Select "Web" and click on "WebApp".
 
 Select a subscription and resource group (or create a new one).
 
-Enter a name, i.e. "kinaunademoauth".
+Enter a name, i.e. "[SiteName]auth".
 
 Select a subscription and Resource group.
 
-Select Windows for OS (Most of the code works on Linux, but the image processing is using Windows specific code).
+Select Windows for OS (Most of the code works on Linux, but the timezone data are using Windows specific code).
 
 Select Code for publish.
 
@@ -149,8 +148,7 @@ For HTTP Version, select 2.0.
 
 In Application Settings add the following settings names and values:
 - IsClusterEnv: False
-- WebServer: https://kinaunademoweb.azurewebsites.net
-- WebServerAzure: https://kinaunademoweb.azurewebsites.net
+- WebServer: https://[SiteName]web.azurewebsites.net
 - WEBSITE_LOAD_CERTIFICATES: *
 
 Click "Save".
@@ -159,7 +157,7 @@ Go to Identity, under "System assigned" select On and click Save.
 
 Go to SSL Settings, set HTTPS Only to On.
 
-Go to CORS, add "https://kinaunademoweb.azurewebsites.net"
+Go to CORS, add "https://[SiteName]web.azurewebsites.net"
 
 ## Create Media App Service
 Go to the Azure Portal: [portal.azure.com](https://portal.azure.com)
@@ -170,11 +168,11 @@ Select "Web" and click on "WebApp".
 
 Select a subscription and resource group (or create a new one).
 
-Enter a name, i.e. "kinaunademomedia".
+Enter a name, i.e. "[SiteName]media".
 
 Select a subscription and Resource group.
 
-Select Windows for OS (Most of the code works on Linux, but the image processing is using Windows specific code).
+Select Windows for OS (Most of the code works on Linux, but the timezone data are using Windows specific code).
 
 Select Code for publish.
 
@@ -189,8 +187,8 @@ Click on "Application Settings".
 For HTTP Version, select 2.0.
 
 In Application Settings add the following settings names and values:
-- AuthenticationServer: https://kinaunademoauth.azurewebsites.net
-- AuthenticationServerClientId: kinaunamediademoclient
+- AuthenticationServer: https://[SiteName]auth.azurewebsites.net
+- AuthenticationServerClientId: kinaunamediaclient
 
 Click "Save".
 
@@ -208,7 +206,7 @@ Select "Web" and click on "WebApp".
 
 Select a subscription and resource group (or create a new one).
 
-Enter a name, i.e. "kinaunademoprogeny".
+Enter a name, i.e. "[SiteName]progeny".
 
 Select a subscription and Resource group.
 
@@ -227,7 +225,7 @@ Click on "Application Settings".
 For HTTP Version, select 2.0.
 
 In Application Settings add the following settings names and values:
-- AuthenticationServer: https://kinaunademoauth.azurewebsites.net
+- AuthenticationServer: https://[SiteName]auth.azurewebsites.net
 - AuthenticationServerClientId: kinaunaprogenyclient
 
 Click "Save".
@@ -245,7 +243,7 @@ Search for "Key Vault".
 
 Click "Create".
 
-Enter a name, select a subscription, resource group and location.
+Enter a name (i.e. "[SiteName]"), select a subscription, resource group and location.
 
 Click "Create".
 
@@ -253,9 +251,8 @@ Go to the newly created resource when it is ready.
 
 In Firewalls and virtual networks select "Selected networks".
 
-Under Firewall add your IP address (the same as in database firewall).
-
-For "Allow trusted Microsoft services to bypass this firewall?" select Yes.
+Under Firewall select "All networks".
+We will change this later to secure the vault.
 
 Go to Secrets, add these secrets:
 * AuthDefaultConnection: Database connection string for Auth database. In Azure portal go to your auth database, click on "Connection strings", copy the text in ADO.NET. Update the username and password.
@@ -285,7 +282,7 @@ Select the Private Certificates tab, then click on "Upload Certificate".
 
 When the file is uploaded you can copy the thumbprint value to the X509ThumbPrint key in Azure Key Vault.
 
-## Update Constants.cs in each project
+## Update Constants.cs in the KinaUna.Data project
 For the Here.com Id and code, go to [Here.com](https://www.here.com), create an account if you don't have one, then go to [Projects](https://developer.here.com/projects) to add a new project. You will need the JavaScript / Rest Id and code.
 
 
@@ -298,7 +295,9 @@ Copy the content of user_secrets_template.json for that project to the secrets f
 
 Update the values with the same values used for Azure Key Vault secrets.
 
-## Update appsettings.json for each project.
+## Update appsettings.json
+For KinaUna.IDP, KinaUnaMediaApi, KinaUnaProgenyApi, KinaUnaWeb open the appsettings.json files:
+Replace "kinaunademo" with [SiteName].
 
 ## Update links in JavaScripts
 Find pwabuilder-sw.js in Web project's wwwroot folder. Change the urls for icon and badge. Change the name in body.
@@ -306,7 +305,9 @@ Find pwabuilder-sw.js in Web project's wwwroot folder. Change the urls for icon 
 For both Web and IDP projects, in the wwwroot\js folder update gdpr.js, gdpr_da.js, gdpr_de.js, site.js, by replacing any reference to kinaunademoXXX.azurewebsites.net with your urls.
 
  
-## Update database(s).
+## Set up databases
+If the KinaUna.IDP\Migrations folder contains any .cs files delete them.
+ 
 Go to Package Manager Console in Visual Studio and enter these commands:
 
 `add-migration InitialApplicationDbMigration -Project KinaUna.IDP -Context ApplicationDbContext`
@@ -381,11 +382,13 @@ Right click on the KinaUnaWeb project, then select Publish.
 Click Publish.
 
 
-If you get a HTTP "Error 502.5 - ANCM Out-Of-Process Startup Failure" error
-Todo: Troubleshoot with Kudo console. Check Vault firewall and access policies.
+If you get a HTTP "Error 502.5 - ANCM Out-Of-Process Startup Failure" error check your Azure Key Vault's firewall and access policies.
+
+The access policies should list all 4 web apps. If any are missing add them manually.
+
 
 ## Create account for admin
-Create an account using the email address you set for AdminEmail in Constants.cs.
+Create an account using the email address you set for AdminEmail in Constants.cs:
 
 Go to the website for the Web app. 
 

@@ -16,7 +16,9 @@ Progeny is for the rest.
 
 These instructions are for Azure SQL databases, if you know what you are doing you can use another SQL database host.
 
-Go to the Azure Portal: [portal.azure.com](https://portal.azure.com)
+If you know how to use Azure PowerShell, you can create the databases from the CreateDatabases.ps1 script in the AzurePowerShell project folder. You will need to enable "Allow access to Azure services" in the firewall settings for the database server when it is created.
+
+If you don't want to use PowerShell, go to the Azure Portal: [portal.azure.com](https://portal.azure.com)
 
 For each database:
 * Click "Create a resource".

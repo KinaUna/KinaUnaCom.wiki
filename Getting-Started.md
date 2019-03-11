@@ -4,6 +4,9 @@
 * [Azure Account](http://azure.microsoft.com)
 * SMTP mail account for emails.
 
+## Naming
+Pick a name for your site. In the following replace [SiteName] with your site's name.
+
 ## Clone or download
 Clone or download the repository.
 

@@ -364,6 +364,12 @@ Click on "Add Key Vault", then click Yes to continue.
 ## Start the application (debug)
 To set up the Identity Server database tables the application needs to run once.
 
+Make sure that ResetIdentityDb is set to true in Constants.cs in the KinaUna.Data project.
+
+Start debugging.
+
+Once the website is up and running, stop debugging and change ResetIdentityDb back to false.
+
 ## Publish the projects
 Right click on the KinaUna.IDP project, then select Publish.
 
@@ -392,6 +398,18 @@ Create an account using the email address you set for AdminEmail in Constants.cs
 
 Go to the website for the Web app. 
 
-Click on "Login or Register", then click on "Register as a new user". Fill in the form and click the "Register" button.
+Click on "Login or Register", then click on "Register as a new user". 
 
+Fill in the form, click "I agree to the terms listed below" and click the "Register" button.
+
+When you get a 
 ## Generate Vapid Keys
+Log in with the admin account.
+
+Click on your user name in the menu, then go to "Push Notifications".
+
+Click on the "Generate Keys" link.
+
+Copy the keys to KinaUnaWeb's user secrets and to the Azure Key Vault (add a new version).
+
+Republish the KinaUnaWeb project.

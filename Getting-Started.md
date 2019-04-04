@@ -234,6 +234,21 @@ Go to Identity, under "System assigned" select On and click Save.
 
 Go to SSL Settings, set HTTPS Only to On.
 
+## Set up Azure Cache for Redis
+Go to the Azure Portal: [portal.azure.com](https://portal.azure.com)
+
+Click "Create a resource".
+
+Search for "Redis".
+
+Select "Azure Cache for Redis".
+
+Click "Create".
+
+Enter a name (i.e. "[SiteName]"), select a subscription, resource group, location and pricing tier.
+
+Click "Create"
+
 ## Set up Azure KeyVault
 Go to the Azure Portal: [portal.azure.com](https://portal.azure.com)
 
@@ -267,6 +282,7 @@ Go to Secrets, add these secrets:
 * VapidPublicKey: Key for push notifications, to be generated later.
 * WebDefaultConnection: Database connection string for Progeny database. In Azure portal go to your progeny database, click on "Connection strings", copy the text in ADO.NET. Update the username and password.
 * X509ThumbPrint: Certificate thumbprint for X509 certificate, to be created in the next step.
+* RedisConnection: Connection string for Redis cache. In Azure portal go to your Redis cache, click on "Access Key, copy the text in Primary connection string.
 
 ## Create X509 certificate 
 To use this with Azure Web App a basic App Service Plan is a minimum requirement.
